@@ -124,6 +124,44 @@ You can explore more of my photography work [here](https://www.instagram.com/vin
   .lb-nav-btn:active {
     transform: scale(0.95);
   }
+  
+  /* Responsive photography gallery */
+    @media screen and (max-width: 767px) {
+        #gallery-lightbox .lb-nav-btn {
+            display: none;
+        }
+
+        #lb-content {
+            max-width: 92vw;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        #lb-img {
+            max-width: 92vw;
+            max-height: 75vh;
+        }
+
+        #lb-caption {
+            padding: 0 12px;
+            font-size: 0.85rem;
+        }
+        #exhibition-gallery {
+            flex-direction: column;
+            gap: 24px !important;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        #exhibition-gallery .gallery-item {
+            flex: none !important;
+            width: 100%;
+        }
+
+        #exhibition-gallery .gallery-item img {
+            width: 100%;
+            height: auto;
+        }
+    }
 </style>
 
 <div id="gallery-lightbox">
@@ -180,6 +218,30 @@ document.addEventListener("DOMContentLoaded", function() {
     function closeLightbox() {
         lightbox.classList.remove("is-open");
     }
+
+    // Mobile swipe navigation
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    lightbox.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 50 &&
+            Math.abs(deltaX) > Math.abs(deltaY)) {
+            if (deltaX < 0) {
+                switchImage(currentIndex + 1);
+            } else {
+                switchImage(currentIndex - 1);
+            }
+        }
+    }, { passive: true });
 
     items.forEach((item, idx) => {
         item.querySelector("img").addEventListener("click", (e) => {
