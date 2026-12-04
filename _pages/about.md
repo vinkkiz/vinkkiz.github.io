@@ -27,7 +27,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a first-year PhD student at [King's College London](https://www.kcl.ac.uk/) (KCL), working with [Dr Timothy Neate](https://tdjneate.github.io/) and funded by [EPSRC DRIVE-Health CDT](https://www.drive-health.org.uk/).
+I am a second-year PhD student at [King's College London](https://www.kcl.ac.uk/) (KCL), working with [Dr Timothy Neate](https://tdjneate.github.io/) and funded by [EPSRC DRIVE-Health CDT](https://www.drive-health.org.uk/). I am also part of [TACT (Total Communication Technologies)](https://tactproject.uk/index.html), a UKRI Future Leaders Fellowship project focused on co-designing accessible communication technologies with people with communication disabilities.
 
 I work at the intersection of **HCI, accessibility, and healthcare**, aiming to create technologies that empower marginalised populations such as people with communication difficulties.
 
